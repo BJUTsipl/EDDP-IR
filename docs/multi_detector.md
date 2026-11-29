@@ -14,8 +14,12 @@ Five-dataset mean `mAP@0.5:0.95`. Retention is relative to the input row **of th
 | Ruler | Input | SR4IR | NOLA-IR | EDDP-IR (Ours) |
 |---|---:|---:|---:|---:|
 | YOLOv8x, frozen (paper Table 2) | 0.6883 | 0.6497 (94.4%) | 0.5217 (75.8%) | **0.7696 (111.8%)** |
-| SR4IR's own detector | 0.1383 | 0.1575 (113.9%) | — | **0.1687 (122.0%)** |
-| NOLA-IR's own detector | 0.6347 | — | 0.7298 (115.0%) | **0.8752 (137.9%)** |
+| SR4IR native detector (Faster R-CNN, MobileNetV3-Large-FPN) | 0.1383 | 0.1575 (113.9%) | — | **0.1687 (122.0%)** |
+| NOLA-IR native detector (Faster R-CNN, ResNet-50-FPN v2) | 0.6347 | — | 0.7298 (115.0%) | **0.8752 (137.9%)** |
+
+The two TDIR native detectors are the same meta-architecture with a different backbone — MobileNetV3-Large-FPN
+(19.41 M parameters) for SR4IR and ResNet-50-FPN v2 (43.71 M) for NOLA-IR — so neither their absolute scores
+nor their inputs can be compared across rows.
 
 Per-dataset values for the last ruler:
 

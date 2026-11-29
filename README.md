@@ -55,12 +55,14 @@ both of them improve over the input. The gain simply does not transfer to an uns
 | Ruler | Input | SR4IR | NOLA-IR | Ours |
 |---|---:|---:|---:|---:|
 | YOLOv8x (paper Table 2) | 0.6883 | 0.6497 (94.4%) | 0.5217 (75.8%) | 0.7696 (111.8%) |
-| SR4IR's native detector | 0.1383 | 0.1575 (113.9%) | — | 0.1687 (122.0%) |
-| NOLA-IR's native detector | 0.6347 | — | 0.7298 (115.0%) | 0.8752 (137.9%) |
+| SR4IR native detector (Faster R-CNN, MobileNetV3-Large-FPN) | 0.1383 | 0.1575 (113.9%) | — | 0.1687 (122.0%) |
+| NOLA-IR native detector (Faster R-CNN, ResNet-50-FPN v2) | 0.6347 | — | 0.7298 (115.0%) | 0.8752 (137.9%) |
 
 **Absolute values are only comparable within a row**: the three rulers are different detector
 architectures (and different class vocabularies), so the same restored image scores very differently
-under each. The comparable quantity is the retention with respect to the row's own input.
+under each. The comparable quantity is the retention with respect to the row's own input. The two TDIR
+native detectors are both torchvision Faster R-CNN variants and differ only in their backbone:
+MobileNetV3-Large-FPN (19.41 M parameters) for SR4IR, ResNet-50-FPN v2 (43.71 M) for NOLA-IR.
 
 Full discussion, per-dataset breakdown and the caveats (class vocabularies, tiny RainDrop split,
 ranking formula) are in [`docs/multi_detector.md`](docs/multi_detector.md).
