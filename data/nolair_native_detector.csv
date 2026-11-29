@@ -1,0 +1,26 @@
+dataset,method,precision,recall,mAP50_95
+SOTS,Input,0.9202,0.8489,0.7246
+Rain1400,Input,0.9400,0.7820,0.7348
+RainDrop,Input,0.9070,0.8478,0.5266
+Snow100K,Input,0.9272,0.8084,0.5121
+Mix,Input,0.9295,0.8303,0.6753
+SOTS,NOLA-IR stage 002 (pixel-L1 warm-up),0.8957,0.9225,0.8241
+Rain1400,NOLA-IR stage 002 (pixel-L1 warm-up),0.9206,0.8466,0.8248
+RainDrop,NOLA-IR stage 002 (pixel-L1 warm-up),0.9333,0.9130,0.7913
+Snow100K,NOLA-IR stage 002 (pixel-L1 warm-up),0.9017,0.8806,0.6356
+Mix,NOLA-IR stage 002 (pixel-L1 warm-up),0.9074,0.8997,0.7537
+SOTS,NOLA-IR stage 008 (task-alignment),0.8278,0.9127,0.7333
+Rain1400,NOLA-IR stage 008 (task-alignment),0.8856,0.9023,0.8217
+RainDrop,NOLA-IR stage 008 (task-alignment),0.9535,0.8913,0.7450
+Snow100K,NOLA-IR stage 008 (task-alignment),0.8428,0.9182,0.6771
+Mix,NOLA-IR stage 008 (task-alignment),0.8482,0.9242,0.7513
+SOTS,NOLA-IR stage 009 (full recipe),0.8026,0.9058,0.7221
+Rain1400,NOLA-IR stage 009 (full recipe),0.8677,0.9023,0.8031
+RainDrop,NOLA-IR stage 009 (full recipe),0.9348,0.9348,0.7407
+Snow100K,NOLA-IR stage 009 (full recipe),0.8230,0.9192,0.6550
+Mix,NOLA-IR stage 009 (full recipe),0.8134,0.9168,0.7278
+SOTS,Ours,0.9021,0.9764,0.9310
+Rain1400,Ours,0.9317,0.9102,0.9084
+RainDrop,Ours,0.9362,0.9565,0.8861
+Snow100K,Ours,0.9107,0.9385,0.7842
+Mix,Ours,0.9060,0.9466,0.8662

@@ -1,0 +1,26 @@
+dataset,stage,precision,recall,mAP50_95
+SOTS,Input,0.8895,0.8179,0.7721
+Rain1400,Input,0.8384,0.8668,0.7331
+RainDrop,Input,0.9373,0.6510,0.5989
+Snow100K,Input,0.8821,0.7302,0.6307
+Mix,Input,0.9176,0.7894,0.7066
+SOTS,002 (pixel-L1 warm-up),0.8690,0.6731,0.5676
+Rain1400,002 (pixel-L1 warm-up),0.7903,0.8916,0.7606
+RainDrop,002 (pixel-L1 warm-up),0.7583,0.5120,0.4539
+Snow100K,002 (pixel-L1 warm-up),0.8108,0.7131,0.5628
+Mix,002 (pixel-L1 warm-up),0.8134,0.6796,0.5757
+SOTS,008 (task-alignment),0.8025,0.6125,0.4635
+Rain1400,008 (task-alignment),0.9481,0.8289,0.7940
+RainDrop,008 (task-alignment),0.8281,0.4354,0.3652
+Snow100K,008 (task-alignment),0.8508,0.6189,0.5003
+Mix,008 (task-alignment),0.8755,0.6187,0.5181
+SOTS,009 (full recipe),0.7650,0.6277,0.4502
+Rain1400,009 (full recipe),0.8748,0.8357,0.7675
+RainDrop,009 (full recipe),0.7982,0.4630,0.3779
+Snow100K,009 (full recipe),0.8472,0.6279,0.5139
+Mix,009 (full recipe),0.8123,0.6475,0.4988
+SOTS,Ours,0.9174,0.8301,0.7765
+Rain1400,Ours,0.9291,0.9068,0.8931
+RainDrop,Ours,0.8589,0.7243,0.6566
+Snow100K,Ours,0.9179,0.8161,0.7401
+Mix,Ours,0.9075,0.8514,0.7817
