@@ -113,10 +113,12 @@ docs/
   protocol.md                       exact evaluation protocol (thresholds, labels, AP)
   multi_detector.md                 multi-ruler analysis and its caveats
   tidr_baselines.md                 how the TDIR baselines were retrained and ablated
+  weights.md                        which checkpoint belongs to which row, with SHA-256
   reproduction.md                   how to regenerate every number in this repository
 scripts/
   eval_map.py                       mAP from YOLO-format labels + predictions (pycocotools)
   metrics_psnr_ssim.py              PSNR / SSIM in the paper's convention (Y channel, SSIM win=11)
+  download_weights.sh               fetch + verify the TDIR checkpoints (release assets)
 secondary_experiments/
   README.md                         experiments that are not in the manuscript (yet)
 ```
@@ -150,6 +152,29 @@ python scripts/metrics_psnr_ssim.py --gt SOTS/target --pred SOTS/restored --base
 
 Our test sets and training pairs are described in the paper; the restored images of every method are
 available on request. See [`docs/reproduction.md`](docs/reproduction.md).
+
+---
+
+## Weights
+
+The three files needed to regenerate every TDIR result are published as release assets
+([`tdir-weights-v1`](https://github.com/dffjty/EDDP-IR/releases/tag/tdir-weights-v1)) rather than committed,
+because two of them exceed GitHub's 100 MB per-file limit for git objects:
+
+| Asset | Size | Used for |
+|---|---:|---|
+| `res_model_last.pt` | 86 MB | frozen SwinIR stage, shared by 002 / 009 / 009-yolodet |
+| `lora_unet_009.pt` | 248 MB | NOLA-IR 009 (Faster R-CNN head) — the Table 2 row |
+| `lora_unet_009yolodet.pt` | 248 MB | NOLA-IR 009 with a YOLOv8x head (secondary experiment) |
+
+```bash
+bash scripts/download_weights.sh      # ~580 MB, SHA-256 verified
+```
+
+The discriminator (`disc_*.pt`, 2.3 GB each) and the training-time detector (`det_model_*.pt`) are **not**
+included: they are only needed to continue training or to draw detection boxes, and no number in this
+repository depends on them. SHA-256 checksums and the exact placement rules are in
+[`docs/weights.md`](docs/weights.md).
 
 ---
 
