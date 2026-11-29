@@ -67,6 +67,24 @@ samples. Per-dataset P / R / mAP: [`../data/tdir_other_baselines.csv`](../data/t
 | TaskTok (retrained in-domain) | YOLOv8x fine-tuned in-domain (ftdet) | 0.0694 | 18.5% |
 | TaskTok (E06: YOLOv8x feature teacher — *ablation*) | YOLOv8x | 0.0615 | 8.9% |
 
+### TaskTok: what was actually run
+
+TaskTok exposes a token index, so "the TaskTok number" is only meaningful if the slot is stated. The full
+sweep on the frozen YOLOv8x:
+
+| Configuration | Token slot | Five-set mAP@0.5:0.95 |
+|---|---:|---:|
+| released weights | `tid=0` | 0.0537 |
+| released weights | `tid=1` | 0.0714 |
+| released weights | `tid=2` | **0.0721** |
+| retrained in-domain, 35k steps | `tid=1` | **0.0860** |
+| retrained in-domain + E06 head swap | — | 0.0615 |
+
+The three released-weight rows are the *same checkpoint* with three different token indices. `tid=2` is the
+best, but `tid=1` is within noise (0.0714), so the weak score is not an artefact of picking a bad slot. For
+the retrained checkpoint the slot is the one its own token predictor targets (`tid=1`). An earlier retrain
+that pointed at an empty slot scored 0.0351; it is a configuration error, not a result, and is not reported.
+
 Three points that matter for a fair reading:
 
 * **EDTR is reported zero-shot.** Its official recipe (512², batch 8, two detector forward passes plus a

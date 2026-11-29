@@ -65,12 +65,37 @@ under each. The comparable quantity is the retention with respect to the row's o
 Full discussion, per-dataset breakdown and the caveats (class vocabularies, tiny RainDrop split,
 ranking formula) are in [`docs/multi_detector.md`](docs/multi_detector.md).
 
-Two further TDIR baselines — **EDTR** (released weights, zero-shot) and **TaskTok** (released weights,
-in-domain retrain, and the E06 YOLOv8x-teacher ablation) — are reported in
-[`docs/tidr_baselines.md`](docs/tidr_baselines.md#4-two-further-tdir-baselines-edtr-and-tasktok) so that
-the conclusion does not rest on two samples. In short: neither of them exceeds the input under the frozen
-detector either (EDTR 54.8% and TaskTok 12.5% of the input), and TaskTok's in-domain retrain (0.0860)
-stays an order of magnitude below the input despite being higher than its released weights (0.0721).
+---
+
+## Other TDIR baselines: EDTR and TaskTok
+
+The two TDIR methods in Table 2 are not the only ones we ran. Two more were evaluated in full so that the
+conclusion does not rest on two samples. Per-dataset P / R / mAP, for both rulers:
+[`data/tdir_other_baselines.csv`](data/tdir_other_baselines.csv).
+
+| Method | Ruler | Mean mAP@0.5:0.95 | Ret. | What it is |
+|---|---|---:|---:|---|
+| EDTR | frozen YOLOv8x | 0.3774 | 54.8% | released weights, **zero-shot** |
+| EDTR | ftdet (in-domain YOLOv8x) | 0.2736 | 73.0% | same images, second ruler |
+| TaskTok, released weights (`tid=2`) | frozen YOLOv8x | 0.0721 | 10.5% | best of three token slots |
+| **TaskTok, retrained in-domain (35k)** | frozen YOLOv8x | **0.0860** | **12.5%** | representative row |
+| TaskTok, retrained in-domain (35k) | ftdet (in-domain YOLOv8x) | 0.0694 | 18.5% | same images, second ruler |
+| TaskTok E06 (YOLOv8x feature teacher) | frozen YOLOv8x | 0.0615 | 8.9% | ablation, **not** representative |
+
+The two rows need different caveats, and both are stated in full in
+[`docs/tidr_baselines.md`](docs/tidr_baselines.md#4-two-further-tdir-baselines-edtr-and-tasktok):
+
+* **EDTR was not retrained.** Its official recipe (512², batch 8, two detector forward passes plus a
+  VAE-decoder backward) needs more than 24 GB, which our single 24 GB GPU cannot host; only inference with
+  the released weights was possible. That row therefore conflates "trained on different data" with
+  "different paradigm" and must not be used to rank EDTR against methods that were retrained in-domain.
+* **TaskTok was taken end-to-end**: released weights → in-domain retrain (35k steps) → head-swap ablation
+  (E06). E06 is *lower* than the 35k retrain (0.0615 vs 0.0860), so quoting E06 as "TaskTok" would pick its
+  second-weakest configuration; it is reported only because it is the exact control a reviewer asks for
+  ("what if the training detector were the evaluation detector?").
+
+Both stay below the no-restoration input on **all five** benchmarks, and among the four TDIR methods we ran
+(SR4IR, NOLA-IR, EDTR, TaskTok) **EDDP-IR is the only one above the input on all five**.
 
 ---
 
