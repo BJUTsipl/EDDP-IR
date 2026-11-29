@@ -6,6 +6,13 @@ Official repository for **EDDP-IR: Encoder-Decoder Dual Prompt Learning for All-
 > The paper has received a **major revision** decision from *Pattern Recognition* after the first round of review.
 > The complete training code will be released after acceptance — click **Watch → Releases only** to be notified.
 
+> [!IMPORTANT]
+> **Scope.** This repository exists to make the **TDIR comparison** (SR4IR, NOLA-IR, EDTR, TaskTok) and the
+> downstream-perception protocol behind Table 2 fully inspectable: every number, threshold, label file and
+> script needed to re-derive those rows is here. Third-party baseline checkpoints (GridFormer, BaryIR) are
+> **not** redistributed — those rows come from retraining the released code on our own 20k pairs. Restored
+> images of any method are available on request.
+
 This repository currently hosts **every number and protocol behind the downstream-perception study** of the paper,
 so that the comparison against general-restoration and Task-Driven Image Restoration (TDIR) baselines can be
 inspected and reproduced without waiting for the training code.
