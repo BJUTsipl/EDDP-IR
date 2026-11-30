@@ -1,7 +1,7 @@
 # Weights
 
 Every TDIR number in this repository can be regenerated from **three files**, published as assets of the
-[`tdir-weights-v1`](https://github.com/dffjty/EDDP-IR/releases/tag/tdir-weights-v1) release. They are not
+[`tdir-weights-v1`](https://github.com/BJUTsipl/EDDP-IR/releases/tag/tdir-weights-v1) release. They are not
 committed to the repository itself because two of them exceed GitHub's 100 MB per-file limit for git
 objects; release assets allow up to 2 GB each.
 

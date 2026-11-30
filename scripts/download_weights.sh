@@ -6,7 +6,7 @@
 #   DEST=/data/weights bash scripts/download_weights.sh
 set -euo pipefail
 
-BASE=${BASE:-https://github.com/dffjty/EDDP-IR/releases/download/tdir-weights-v1}
+BASE=${BASE:-https://github.com/BJUTsipl/EDDP-IR/releases/download/tdir-weights-v1}
 DEST=${DEST:-weights}
 mkdir -p "$DEST"
 

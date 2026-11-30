@@ -160,7 +160,7 @@ available on request. See [`docs/reproduction.md`](docs/reproduction.md).
 ## Weights
 
 The three files needed to regenerate every TDIR result are published as release assets
-([`tdir-weights-v1`](https://github.com/dffjty/EDDP-IR/releases/tag/tdir-weights-v1)) rather than committed,
+([`tdir-weights-v1`](https://github.com/BJUTsipl/EDDP-IR/releases/tag/tdir-weights-v1)) rather than committed,
 because two of them exceed GitHub's 100 MB per-file limit for git objects:
 
 | Asset | Size | Used for |
