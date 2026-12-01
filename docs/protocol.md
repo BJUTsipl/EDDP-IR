@@ -48,12 +48,17 @@ model.val(data=yaml, split="val", conf=0.25, iou=0.45, classes=[0, 2, 3, 5, 7, 9
 
 | Column | Definition |
 |---|---|
-| `mAP@0.5:0.95` | COCO-style AP averaged over IoU thresholds 0.50:0.05:0.95, then over classes |
+| `mAP@0.5:0.95` | COCO-style AP over IoU 0.50:0.05:0.95, computed on the detections that survive NMS at **conf 0.25 / IoU 0.45** |
 | `P`, `R` | reported at the per-class confidence that maximises F1 (`ultralytics` convention) |
 | Retention | `mean(mAP over the five sets) / mean(mAP of the degraded input) × 100` |
 
-`mAP@0.5:0.95` is threshold-free, so it is the primary quantity. `P` and `R` depend on the operating
-point and should only be compared inside this repository, not across papers.
+Two consequences worth stating explicitly:
+
+* Passing `conf=0.25` to `val` means the confidence threshold is applied **before** AP is accumulated, so
+  `mAP@0.5:0.95` here is *not* the stock pycocotools value (which keeps detections down to 0.001). The filter
+  is identical for every row in the table, so the ranking is unaffected, but the absolute numbers are **not**
+  comparable with papers that report stock-COCO AP.
+* `P` and `R` depend on the operating point and should only be compared inside this repository.
 
 ## 4. Caveats that must accompany the table
 

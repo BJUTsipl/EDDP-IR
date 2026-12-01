@@ -134,7 +134,7 @@ secondary_experiments/
 | Detector | YOLOv8x, **frozen** (COCO weights, never fine-tuned on our data) |
 | Ground truth | generated **once per test set** by running the same detector on the clean targets (conf 0.25, IoU 0.45, 7 traffic classes) and shared by every method, so no method is scored against its own output |
 | Classes | person, car, motorcycle, bus, truck, traffic light, stop sign (YOLO indices 0,2,3,5,7,9,11) |
-| mAP | `mAP@0.5:0.95` from `ultralytics.val` (COCO-style, threshold-free) |
+| mAP | `mAP@0.5:0.95` from `ultralytics.val`, computed on detections that survive NMS at conf 0.25 / IoU 0.45 — the same filter for every method |
 | P / R | reported at the per-class confidence that maximises F1 (`ultralytics.val` convention) |
 | Retention | mean(mAP over the five sets) ÷ mean(mAP of the degraded input) |
 
