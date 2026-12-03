@@ -53,20 +53,35 @@ moves them by −0.004 and +0.007, i.e. detector substitution is not what separa
 
 ## Why do the TDIR baselines drop below the input?
 
-They do **not** drop because they fail to restore. Re-scored with **their own** detection head,
-both of them improve over the input. The gain simply does not transfer to an unseen, frozen detector.
+They do **not** drop because they fail to restore. Re-scored with **their own** detection head, both of
+them improve over the input — SR4IR by 13.9%, NOLA-IR by 15.0%. The gain simply does not transfer to an
+unseen, frozen detector: under YOLOv8x they reach only 93.8% and 76.9% of the input (Table 2).
 
-| Ruler | Input | SR4IR | NOLA-IR | Ours |
-|---|---:|---:|---:|---:|
-| YOLOv8x, frozen (paper Table 2) | 0.6883 | 0.6454 (93.8%) | 0.5291 (76.9%) | 0.7696 (111.8%) |
-| SR4IR native detector (Faster R-CNN, MobileNetV3-Large-FPN) | 0.1383 | 0.1575 (113.9%) | — | 0.1687 (122.0%) |
-| NOLA-IR native detector (Faster R-CNN, ResNet-50-FPN v2) | 0.6347 | — | 0.7298 (115.0%) | 0.8752 (137.9%) |
+To further examine their performance under each method's original configuration, we also retrained and
+evaluated SR4IR and NOLA-IR with their respective native detectors (MobileNetV3-FPN for SR4IR and
+Faster R-CNN for NOLA-IR), comparing each directly against EDDP-IR on the five-benchmark average
+`mAP@0.5:0.95`. Retention is relative to the input of the **same** detector.
 
-**Absolute values are only comparable within a row**: the three rulers are different detector
-architectures (and different class vocabularies), so the same restored image scores very differently
-under each. The comparable quantity is the retention with respect to the row's own input. The two TDIR
-native detectors are both torchvision Faster R-CNN variants and differ only in their backbone:
-MobileNetV3-Large-FPN (19.41 M parameters) for SR4IR, ResNet-50-FPN v2 (43.71 M) for NOLA-IR.
+**SR4IR evaluated with its native detector** — Faster R-CNN, MobileNetV3-Large-FPN (19.41 M parameters)
+
+| Method | mAP@0.5:0.95 | Retention |
+|---|---:|---:|
+| Input (no restoration) | 0.1383 | 100.0% |
+| SR4IR | 0.1575 | 113.9% |
+| EDDP-IR (Ours) | 0.1687 | 122.0% |
+
+**NOLA-IR evaluated with its native detector** — Faster R-CNN, ResNet-50-FPN v2 (43.71 M parameters)
+
+| Method | mAP@0.5:0.95 | Retention |
+|---|---:|---:|
+| Input (no restoration) | 0.6347 | 100.0% |
+| NOLA-IR | 0.7298 | 115.0% |
+| EDDP-IR (Ours) | 0.8752 | 137.9% |
+
+Each table is **its own ruler**: a different detector, a different class vocabulary and a different
+ground truth, so absolute values are only comparable *within* a table — not between the two, and not
+with Table 2. The comparable quantity is the retention with respect to that table's own input. Both
+native detectors are torchvision Faster R-CNN variants and differ only in their backbone.
 
 Full discussion, per-dataset breakdown and the caveats (class vocabularies, tiny RainDrop split,
 ranking formula) are in [`docs/multi_detector.md`](docs/multi_detector.md).

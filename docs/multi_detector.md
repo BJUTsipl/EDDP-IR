@@ -9,19 +9,34 @@ detector mismatch, the ranking should flip; if it is not, the ranking should sur
 
 ## 1. Results
 
-Five-dataset mean `mAP@0.5:0.95`. Retention is relative to the input row **of the same ruler**.
+Five-dataset mean `mAP@0.5:0.95`. Retention is relative to the input **of the same ruler**.
 
-| Ruler | Input | SR4IR | NOLA-IR | EDDP-IR (Ours) |
-|---|---:|---:|---:|---:|
-| YOLOv8x, frozen (paper Table 2) | 0.6883 | 0.6454 (93.8%) | 0.5291 (76.9%) | **0.7696 (111.8%)** |
-| SR4IR native detector (Faster R-CNN, MobileNetV3-Large-FPN) | 0.1383 | 0.1575 (113.9%) | — | **0.1687 (122.0%)** |
-| NOLA-IR native detector (Faster R-CNN, ResNet-50-FPN v2) | 0.6347 | — | 0.7298 (115.0%) | **0.8752 (137.9%)** |
+Under the unified frozen YOLOv8x (Table 2) both baselines fall below the input: SR4IR 0.6454 (93.8%),
+NOLA-IR 0.5291 (76.9%). Re-scored with **their own** detectors, each improves over its own input. The two
+native rulers are reported as two separate tables because they share no cell: the detectors differ in
+backbone, in class vocabulary and in ground truth.
 
-The two TDIR native detectors are the same meta-architecture with a different backbone — MobileNetV3-Large-FPN
+**SR4IR evaluated with its native detector** (Faster R-CNN, MobileNetV3-Large-FPN)
+
+| Method | Mean mAP@0.5:0.95 | Retention |
+|---|---:|---:|
+| Input (no restoration) | 0.1383 | 100.0% |
+| SR4IR | 0.1575 | 113.9% |
+| EDDP-IR (Ours) | **0.1687** | **122.0%** |
+
+**NOLA-IR evaluated with its native detector** (Faster R-CNN, ResNet-50-FPN v2)
+
+| Method | Mean mAP@0.5:0.95 | Retention |
+|---|---:|---:|
+| Input (no restoration) | 0.6347 | 100.0% |
+| NOLA-IR | 0.7298 | 115.0% |
+| EDDP-IR (Ours) | **0.8752** | **137.9%** |
+
+The two native detectors are the same meta-architecture with a different backbone — MobileNetV3-Large-FPN
 (19.41 M parameters) for SR4IR and ResNet-50-FPN v2 (43.71 M) for NOLA-IR — so neither their absolute scores
-nor their inputs can be compared across rows.
+nor their inputs can be compared across the two tables.
 
-Per-dataset values for the last ruler:
+Per-dataset values for the NOLA-IR ruler:
 
 | Method | SOTS | Rain1400 | RainDrop | Snow100K | Mix | Mean |
 |---|---:|---:|---:|---:|---:|---:|
@@ -70,8 +85,8 @@ Three consequences:
 
 ## 4. How each ruler was produced
 
-Absolute values are **not** comparable across rows — the rulers differ in detector architecture, in
-class vocabulary, and in the evaluation script. Only the retention inside a row is comparable.
+Absolute values are **not** comparable across rulers — they differ in detector architecture, in
+class vocabulary, and in the evaluation script. Only the retention inside one ruler is comparable.
 
 | | Detector | Ground truth | Runner |
 |---|---|---|---|
@@ -81,11 +96,11 @@ class vocabulary, and in the evaluation script. Only the retention inside a row 
 
 Two consequences:
 
-* **Within a row** every method shares one detector, one label set and one runner, so the comparison is
+* **Within one ruler** every method shares one detector, one label set and one runner, so the comparison is
   valid.
-* **Across rows** nothing is shared. The same restored image scores 0.5282 under YOLOv8x and 0.7457
+* **Across rulers** nothing is shared. The same restored image scores 0.5282 under YOLOv8x and 0.7457
   under NOLA-IR's detector — a factor of 1.4 — which is why no absolute number in this document should
-  be compared with another row's, and why cross-paper comparisons of TDIR mAP are meaningless unless
+  be compared with another ruler's, and why cross-paper comparisons of TDIR mAP are meaningless unless
   the detector is held fixed.
 
 ## 5. Caveats
@@ -94,8 +109,8 @@ Two consequences:
   build an argument on it.
 * **Rain1400** contains 5 of the 7 classes in every ruler, so its mAP averages 5 classes.
 * The SR4IR ruler is a much weaker detector overall (input 0.1383), so its ratios have a larger
-  relative uncertainty than the other two rows.
-* NOLA-IR's own-detector row is reported for its **full recipe (stage 009)**. Stage 002 (its pixel-L1
+  relative uncertainty than the other two rulers.
+* NOLA-IR's own-detector result is reported for its **full recipe (stage 009)**. Stage 002 (its pixel-L1
   warm-up) is a plain L1 restoration network, not a TDIR method; see
   [`tidr_baselines.md`](tidr_baselines.md) for the complete ladder and why it is not used as a
   baseline row.
