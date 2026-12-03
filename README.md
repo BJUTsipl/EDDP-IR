@@ -22,15 +22,16 @@ inspected and reproduced without waiting for the training code.
 ## Downstream object detection (paper Table 2)
 
 All methods are **retrained in-domain on our 20k weather pairs** and evaluated with the **same frozen YOLOv8x**
-detector, the same pseudo-labels and the same confidence/IoU thresholds. `mAP` is `mAP@0.5:0.95`.
-`Ret.` is the five-dataset mean divided by the degraded input (`Input`), i.e. the fraction of the
-no-restoration baseline that a method preserves.
+detector, the same pseudo-labels and the same confidence/IoU thresholds. For the two TDIR baselines the
+*trainable* detector is also YOLOv8x, so detector architecture is identical in training and evaluation.
+`mAP` is `mAP@0.5:0.95`. `Ret.` is the five-dataset mean divided by the degraded input (`Input`), i.e. the
+fraction of the no-restoration baseline that a method preserves.
 
 | Method | SOTS | Rain1400 | RainDrop | Snow100K | Mix | Mean | Ret. |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Input (no restoration) | 0.7721 | 0.7331 | 0.5989 | 0.6307 | 0.7066 | 0.6883 | 100.0% |
-| SR4IR (TDIR, alternating) | 0.6797 | 0.6660 | 0.6807 | 0.5790 | 0.6432 | 0.6497 | 94.4% |
-| NOLA-IR (TDIR, sequential) | 0.4502 | 0.7675 | 0.3779 | 0.5139 | 0.4988 | 0.5217 | 75.8% |
+| SR4IR (TDIR, alternating) | 0.7271 | 0.6182 | 0.6410 | 0.5943 | 0.6464 | 0.6454 | 93.8% |
+| NOLA-IR (TDIR, sequential) | 0.4676 | 0.7205 | 0.4083 | 0.5374 | 0.5116 | 0.5291 | 76.9% |
 | GridFormer | 0.7501 | 0.8502 | 0.6586 | 0.7034 | 0.7529 | 0.7430 | 108.0% |
 | BaryIR | 0.7705 | 0.8845 | 0.7111 | 0.7084 | 0.7618 | 0.7673 | 111.5% |
 | **EDDP-IR (Ours)** | **0.7765** | **0.8931** | 0.6566 | **0.7401** | **0.7817** | **0.7696** | **111.8%** |
@@ -38,12 +39,15 @@ no-restoration baseline that a method preserves.
 Three observations that the table supports:
 
 1. **EDDP-IR is the only method that improves over the degraded input on all five benchmarks.**
-   GridFormer and BaryIR improve on four; SR4IR and NOLA-IR on one.
+   GridFormer and BaryIR improve on four, SR4IR on one, NOLA-IR on none.
 2. It obtains the highest `mAP@0.5:0.95` on **four of five** benchmarks (BaryIR leads on RainDrop).
 3. Both TDIR baselines fall **below** the no-restoration input under a unified detector, even though
    they are trained with detection in the loop — see the multi-detector analysis below for why.
 
 Per-dataset P / R / mAP are in [`data/table2_downstream_yolov8x.csv`](data/table2_downstream_yolov8x.csv).
+The same two TDIR rows with their **original** detectors (`FasterRCNN-MobileNetV3` for SR4IR, `Faster
+R-CNN ResNet-50-FPN` for NOLA-IR) are 0.6497 and 0.5217 respectively; replacing the training detector
+moves them by −0.004 and +0.007, i.e. detector substitution is not what separates them from EDDP-IR.
 
 ---
 
@@ -54,7 +58,7 @@ both of them improve over the input. The gain simply does not transfer to an uns
 
 | Ruler | Input | SR4IR | NOLA-IR | Ours |
 |---|---:|---:|---:|---:|
-| YOLOv8x (paper Table 2) | 0.6883 | 0.6497 (94.4%) | 0.5217 (75.8%) | 0.7696 (111.8%) |
+| YOLOv8x, frozen (paper Table 2) | 0.6883 | 0.6454 (93.8%) | 0.5291 (76.9%) | 0.7696 (111.8%) |
 | SR4IR native detector (Faster R-CNN, MobileNetV3-Large-FPN) | 0.1383 | 0.1575 (113.9%) | — | 0.1687 (122.0%) |
 | NOLA-IR native detector (Faster R-CNN, ResNet-50-FPN v2) | 0.6347 | — | 0.7298 (115.0%) | 0.8752 (137.9%) |
 
@@ -66,6 +70,31 @@ MobileNetV3-Large-FPN (19.41 M parameters) for SR4IR, ResNet-50-FPN v2 (43.71 M)
 
 Full discussion, per-dataset breakdown and the caveats (class vocabularies, tiny RainDrop split,
 ranking formula) are in [`docs/multi_detector.md`](docs/multi_detector.md).
+
+---
+
+## Qualitative comparison
+
+Each panel shows **Input / baseline / Ours / GT**; the bottom row is a 4× crop of the region where the
+baseline and EDDP-IR diverge most. All restored images are lossless PNG at the original resolution.
+
+**SR4IR — residual degradation and over-smoothed structure.** On Rain1400 the rain streaks are gone, but
+the branch and petal texture has collapsed into a smooth blob: what is lost is *structure*, not noise.
+EDDP-IR keeps the silhouettes separated and the petal boundaries sharp.
+
+![SR4IR on Rain1400](figures/qualitative/Rain1400_Derain_904_5_sr4ir.png)
+
+**NOLA-IR — blurred fine detail.** On Snow100K-L both methods remove the snow, yet the fine structure
+(railing, lettering, rock texture) is markedly softer in NOLA-IR than in EDDP-IR; the same happens to fur
+and foliage texture on Rain1400.
+
+![NOLA-IR on Snow100K-L](figures/qualitative/Snow100K_L_beautiful_smile_00740_nola.png)
+![NOLA-IR on Rain1400](figures/qualitative/Rain1400_Derain_910_12_nola.png)
+
+This is not a hand-picked impression: over a random sample of 100 images per dataset, the mean gradient
+energy of NOLA-IR is **0.81–0.92×** that of EDDP-IR on SOTS, Rain1400, Snow100K and Mix (67–98% of the
+images are smoother), with RainDrop the exception at 1.03×. All five scenes per method, including the cases
+where the trend does not hold, are in [`docs/qualitative.md`](docs/qualitative.md).
 
 ---
 
@@ -110,16 +139,20 @@ data/
   nolair_stage_ladder.csv           NOLA-IR stage-by-stage ablation (see docs/tidr_baselines.md)
   nolair_official_weights.csv       NOLA-IR released checkpoints, zero-shot
   nolair_detector_swap.csv          extra control: NOLA-IR with a YOLOv8x head (secondary)
+  sr4ir_detector_swap.csv           SR4IR: native detector vs YOLOv8x head, frozen vs self evaluation
   tdir_other_baselines.csv          EDTR + TaskTok, per dataset and per ruler
 docs/
   protocol.md                       exact evaluation protocol (thresholds, labels, AP)
   multi_detector.md                 multi-ruler analysis and its caveats
   tidr_baselines.md                 how the TDIR baselines were retrained and ablated
+  qualitative.md                    full qualitative gallery with per-figure notes
   weights.md                        which checkpoint belongs to which row, with SHA-256
   reproduction.md                   how to regenerate every number in this repository
+figures/qualitative/                four-column panels used in this README and in docs/qualitative.md
 scripts/
   eval_map.py                       mAP from YOLO-format labels + predictions (pycocotools)
   metrics_psnr_ssim.py              PSNR / SSIM in the paper's convention (Y channel, SSIM win=11)
+  make_qualitative_figure.py        build the four-column comparison panels
   download_weights.sh               fetch + verify the TDIR checkpoints (release assets)
 secondary_experiments/
   README.md                         experiments that are not in the manuscript (yet)
@@ -150,6 +183,11 @@ python scripts/eval_map.py --gt  labels/ --pred predictions/ --datasets SOTS,Rai
 
 # 2) PSNR / SSIM in the paper's convention
 python scripts/metrics_psnr_ssim.py --gt SOTS/target --pred SOTS/restored --baseline SOTS/input
+
+# 3) rebuild one qualitative panel
+python scripts/make_qualitative_figure.py --input SOTS/input/337.jpg \
+    --baseline nola/337.png --ours ours/337.png --gt SOTS/target/337.png \
+    --out panel.png --labels "Input,NOLA-IR,Ours,GT" --window detail
 ```
 
 Our test sets and training pairs are described in the paper; the restored images of every method are

@@ -79,16 +79,36 @@ PSNR is computed on the BT.601 **Y** channel and SSIM with `win_size=11` on the 
 is the convention used in the manuscript. Passing `--baseline` also prints the degraded input and the
 delta — always report the delta, because an absolute PSNR is meaningless without it.
 
-## 5. What is not in this repository
+## 5. Qualitative figures
+
+The four-column panels are generated, not assembled by hand:
+
+```bash
+python scripts/make_qualitative_figure.py \
+    --input    SOTS/input/337.jpg \
+    --baseline results/NOLA_ours_yolodet_009/SOTS_Dehaze/337.png \
+    --ours     results/jty_results/Dehaze/337.png \
+    --gt       SOTS/target/337.png \
+    --out      figures/qualitative/SOTS_Dehaze_337_nola.png \
+    --labels   "Input,NOLA-IR,Ours,GT" \
+    --window   detail
+```
+
+`--window detail` places the 64×64 crop where high-frequency energy is present in `--ours` but missing in
+`--baseline`; the default `--window diff` uses the largest absolute difference instead. Every panel keeps the
+same geometry, so figures from different methods can be placed side by side.
+
+## 6. What is not in this repository
 
 * **Restored images.** Every method's outputs (≈2.8k images per method, 1.8 GB for ours) are available
   on request; they are excluded here to keep the repository light.
 * **Training code.** It will be released after acceptance. The training pairs are described in the
   paper.
-* **Model weights.** The two TDIR baselines use the checkpoints released by their authors (retrained
-  in-domain by us), and ours will be released together with the training code.
+* **Model weights.** NOLA-IR's inference checkpoints are attached to the `tdir-weights-v1` release (see
+  [`weights.md`](weights.md)); SR4IR's retrained weights and the task-specific baselines are available on
+  request; EDTR and TaskTok use the checkpoints released by their authors.
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 * `ignoring corrupt image/label` from `ultralytics`: a stale workspace from a previous run is being
   reused. Delete the generated `eval_*` temp folders and rerun.

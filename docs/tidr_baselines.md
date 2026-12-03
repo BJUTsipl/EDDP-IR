@@ -8,8 +8,19 @@ below, for reference.
 ## 1. SR4IR — alternating restoration / detection training
 
 Retrained following the released recipe (restoration and detection steps alternate inside one epoch) on
-our training pairs, with the detector the authors use. Evaluated with the frozen YOLOv8x, as in
-Table 2. Five-dataset mean `mAP@0.5:0.95`: **0.6497** (94.4% of the input).
+our training pairs. Two versions exist, and they differ only in the detector used **during training**:
+
+| Version | Training detector | Evaluation detector | Five-set mAP@0.5:0.95 | Retention |
+|---|---|---|---:|---:|
+| Original recipe | FasterRCNN-MobileNetV3 | frozen YOLOv8x | 0.6497 | 94.4% |
+| **Table 2 row** | **YOLOv8x** | frozen YOLOv8x | **0.6454** | **93.8%** |
+
+Replacing the trainable detector changes the restored images (no output is pixel-identical; mean PSNR
+25.002 → 25.194 dB, because the phase-1 task-driven perceptual loss reads the detector's FPN features) but
+moves the downstream metric by −0.004. Per-set values for both versions, plus the "evaluated by its own
+trained detector" numbers (0.1575 / 0.2903), are in
+[`multi_detector.md`](multi_detector.md#3-detector-substitution-four-quantities-that-must-not-be-mixed) and
+[`../data/sr4ir_detector_swap.csv`](../data/sr4ir_detector_swap.csv).
 
 ## 2. NOLA-IR — three-stage sequential training
 
@@ -19,10 +30,13 @@ NOLA-IR is not a single network but a three-stage recipe. All three stages were 
 |---|---|---:|---:|---:|
 | 002 | SwinIR only, pixel L1 | 100k | 0.5841 (84.9%) | 28.54 |
 | 008 | + diffusion prior + LoRA + detector in the loop | 100k | 0.5282 (76.7%) | 24.90 |
-| 009 | + adversarial (GAN) refinement | 40k | **0.5217 (75.8%)** | 24.73 |
+| 009 | + adversarial (GAN) refinement | 40k | 0.5217 (75.8%) | 24.73 |
+| **009 + YOLOv8x head** | Table 2 row: detector replaced by a jointly trained YOLOv8x | 40k | **0.5291 (76.9%)** | 24.91 |
 
-`009` is the **full recipe** and is the row used in Table 2. Per-dataset values:
-[`../data/nolair_stage_ladder.csv`](../data/nolair_stage_ladder.csv).
+`009` is the **full recipe**; Table 2 uses the variant whose trainable detector is a YOLOv8x
+(**0.5291**, +0.007 over the original Faster R-CNN head). Per-dataset values:
+[`../data/nolair_stage_ladder.csv`](../data/nolair_stage_ladder.csv) and
+[`../data/nolair_detector_swap.csv`](../data/nolair_detector_swap.csv).
 
 ### Why stage 002 is *not* a TDIR baseline
 

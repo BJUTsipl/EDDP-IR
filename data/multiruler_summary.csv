@@ -1,7 +1,7 @@
 ruler,method,mean_mAP50_95,retention_pct,note
 YOLOv8x (frozen),Input,0.6883,100.0,same ruler as paper Table 2
-YOLOv8x (frozen),SR4IR,0.6497,94.4,retrained in-domain
-YOLOv8x (frozen),NOLA-IR,0.5217,75.8,retrained in-domain (full recipe)
+YOLOv8x (frozen),SR4IR,0.6454,93.8,"YOLOv8x head, evaluated by the frozen YOLOv8x (A-prime)"
+YOLOv8x (frozen),NOLA-IR,0.5291,76.9,"YOLOv8x head, evaluated by the frozen YOLOv8x (A-prime)"
 YOLOv8x (frozen),Ours,0.7696,111.8,-
 SR4IR native detector,Input,0.1383,100.0,different architecture; absolute values not comparable across rulers
 SR4IR native detector,SR4IR,0.1575,113.9,-
