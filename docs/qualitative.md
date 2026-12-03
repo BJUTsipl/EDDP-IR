@@ -11,7 +11,7 @@ All restored images are lossless PNG at the original resolution.
 
 ---
 
-## 1. SR4IR — residual degradation and over-smoothed structure
+## 1. SR4IR — reduced pixel fidelity and over-smoothed structure
 
 | Degradation | Figure | What the panel shows |
 |---|---|---|
@@ -24,9 +24,9 @@ All restored images are lossless PNG at the original resolution.
 ![SR4IR, rain](../figures/qualitative/Rain1400_Derain_904_5_sr4ir.png)
 ![SR4IR, haze](../figures/qualitative/SOTS_Dehaze_337_sr4ir.png)
 
-**Do not describe SR4IR as producing "high-frequency artifacts."** None of the five panels shows a stable
-artefact pattern; the observable failures are *residual degradation* (haze) and *over-smoothed structure*
-(rain). SR4IR does break down on a few extreme Rain1400 samples with coloured speckle, but such a sample
+**The data do not support describing SR4IR as producing "high-frequency artifacts."** None of the five
+panels shows a stable artefact pattern; the observable failures are *residual degradation* (haze) and
+*over-smoothed structure* (rain). SR4IR does break down on a few extreme Rain1400 samples with coloured speckle, but such a sample
 would read as a failed reproduction rather than as a property of the method, so it is not shown.
 
 ---

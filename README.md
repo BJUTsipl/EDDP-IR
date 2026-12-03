@@ -75,10 +75,12 @@ ranking formula) are in [`docs/multi_detector.md`](docs/multi_detector.md).
 
 ## Qualitative comparison
 
-Each panel shows **Input / baseline / Ours / GT**; the bottom row is a 4× crop of the region where the
-baseline and EDDP-IR diverge most. All restored images are lossless PNG at the original resolution.
+Table 2 attributes the TDIR drop to **compromised pixel fidelity** and to **over-coupling with the
+co-adapted detector**. These panels show what that looks like in practice. Each panel shows
+**Input / baseline / Ours / GT**; the bottom row is a 4× crop of the region where the baseline and EDDP-IR
+diverge most. All restored images are lossless PNG at the original resolution.
 
-**SR4IR — residual degradation and over-smoothed structure.** On Rain1400 the rain streaks are gone, but
+**SR4IR — reduced pixel fidelity and over-smoothed structure.** On Rain1400 the rain streaks are gone, but
 the branch and petal texture has collapsed into a smooth blob: what is lost is *structure*, not noise.
 EDDP-IR keeps the silhouettes separated and the petal boundaries sharp.
 
