@@ -57,13 +57,15 @@ python scripts/eval_map.py \
 One row per set and condition with `P / R / mAP@0.5 / mAP@0.5:0.95`. The settings are the ones in
 [`protocol.md`](protocol.md): `conf=0.25`, `iou=0.45`, seven traffic classes.
 
-Sanity check: on RainDrop with NOLA-IR stage 009 as `pred/`, the script returns
+Sanity check: on RainDrop with the Table 2 row (NOLA-IR stage 009, YOLOv8x head) as `pred/`, the script
+returns
 
 ```
-mAP@0.5:0.95 = 0.3779   mAP@0.5 = 0.4614   P = 0.798   R = 0.463
+mAP@0.5:0.95 = 0.4083   mAP@0.5 = 0.4722   P = 0.744   R = 0.450
 ```
 
-which is the value reported in the paper.
+which matches `data/table2_downstream_yolov8x.csv`. The same stage with its original Faster R-CNN head gives
+0.3779 — that is the pre-substitution value, not the Table 2 row.
 
 ## 4. PSNR / SSIM
 
